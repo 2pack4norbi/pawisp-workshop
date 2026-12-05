@@ -116,25 +116,6 @@
               <p>IFA Berlin (Niemcy) - Wrzesień 2027</p>
             </li>
           </ol>
-          <button type="button" id="otworz-pakowanie">Otwórz listę rzeczy do spakowania na wyjazd na targi MWC</button>
-          <dialog id="pakowanie" aria-labelledby="tytul-pakowania">
-            <h3 id="tytul-pakowania">Co spakować?</h3>
-            <ul>
-              <li>
-                dokument tożsamości
-              </li>
-              <li>
-                bilety (lotnicze, na targi)
-              </li>
-              <li>
-                powerbank
-              </li>
-              <li>
-                wygodne buty i strój
-              </li>
-            </ul>
-            <button type="button" id="zamknij-pakowanie">Zamknij</button>
-          </dialog>
           <table id="podroz-barcelona-mwc" border="1">
             <caption>
               Przykładowy koszt wyprawy na targi MWC Barcelona dla jednej osoby
@@ -176,6 +157,46 @@
               </tr>
             </tfoot>
           </table>
+          <h2>Lista rzeczy do spakowania na wyjazd na targi MWC</h2>
+          <button type="button" id="otworz-pakowanie">Otwórz listę rzeczy do spakowania na wyjazd na targi MWC</button>
+          <dialog id="pakowanie" aria-labelledby="tytul-pakowania">
+            <h3 id="tytul-pakowania">Co spakować?</h3>
+            <ul>
+              <li>
+                dokument tożsamości
+              </li>
+              <li>
+                bilety (lotnicze, na targi)
+              </li>
+              <li>
+                powerbank
+              </li>
+              <li>
+                wygodne buty i strój
+              </li>
+            </ul>
+            <button type="button" id="zamknij-pakowanie">Zamknij</button>
+          </dialog>
+          <h2>Jak zaplanować wyjazd? - plan punktowy</h2>
+          <ol>
+            <li><p>Wybór terminu – wykonane</p></li>
+            <li><p>Rezerwacja lotu – wykonane</p></li>
+            <li><p>Rezerwacja noclegu – wykonane</p></li>
+            <li><p>Zaplanowanie trasy</p></li>
+            <li><p>Pakowanie</p></li>
+          </ol>
+          <label for="postep-podrozy">Postęp przygotowań</label>
+          <progress id="postep-podrozy" value="3" max="5"></progress>
+          <span>Ukończono 3 z 5 kroków</span>
+          <h2>Spacer</h2>
+          <p>Spacer po malowniczych uliczkach Barcelony.</p>
+          <label for="trudnosc-spaceru">Trudność spaceru</label>
+          <meter id="trudnosc-spaceru" min="1" max="5" value="2"></meter>
+          <span>2 na 5</span>
+          <h2>Lista krajów</h2>
+          <ul>
+            <li><data value="ESHiszpaniaData">Hiszpania</data></li>
+          </ul>
         </section>
         <section id="artykuly">
           <h2>Artykuły i newsy</h2>
@@ -190,7 +211,17 @@
             <li>
               <a href="#Nowy-tesla-roadster">Pokazano nowy projekt Tesla Roadster</a>
             </li>
+            <li>
+              <a href="#Nowy-tesla-roadster">Przykładowy wynik dla hasła Barcelona</a>
+            </li>
           </ul>
+          <article id="Nowy-tesla-roadster">
+            <header>
+              <h3>Weekend w Barcelonie - autor: Norbert Pajor</h3>
+              <time datetime="2026-12-05">5 grudnia 2026</time>
+            </header>
+            <p></p>
+          </article>
           <article id="Nowy-tesla-roadster">
             <header>
               <h3>Pokazano nowy projekt Tesla Roadster - autor: Norbert Pajor</h3>
