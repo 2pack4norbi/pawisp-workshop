@@ -12,13 +12,58 @@ body {
     padding-inline: 1rem;
 }
 
-.country-list > li {
-    margin-bottom: 0.5rem;
-}
-
 .post-card {
     padding: 1rem;
     border: 1px solid #78909c;
     border-radius: 0.75rem;
     margin-block: 1rem;
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.country-list > li {
+    margin-bottom: 0.5rem;
+}
+
+.galeria {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.galeria figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.galeria img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+@media (max-width: 700px) {
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .galeria {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
