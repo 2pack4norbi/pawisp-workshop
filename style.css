@@ -2,3 +2,19 @@ body {
   background: #f4f7fa;
   color: #172c37;
 }
+
+.site-nav a {
+  color: #145a83;
+}
+
+.site-nav a[href="#artykuly"] {
+  color: #9a3412;
+}
+
+.site-nav a {
+  color: #126047;
+}
+
+.country-list > li {
+  margin-bottom: 0.5rem;
+}
