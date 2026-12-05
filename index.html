@@ -252,6 +252,16 @@
                 Trasa spaceru: Sagrada Família → Plaça de Catalunya → La Rambla.
               </figcaption>
             </figure>
+            <figure>
+              <canvas id="trasa-canvas" width="600" height="180"
+                style="max-width: 100%; height: auto"
+                role="img" aria-label="Schemat spaceru po Barcelonie">
+                Schemat spaceru po Barcelonie. Kolejność przystanków podano pod rysunkiem.
+              </canvas>
+              <figcaption>
+                Trasa spaceru: Sagrada Família → Plaça de Catalunya → La Rambla.
+              </figcaption>
+            </figure>
             <h4>Cały plan podróży do Barcelony</h4>
             <object
               data="./plan-barcelona.pdf"
@@ -388,17 +398,52 @@
         <i><a href="#naglowek">Wróć na górę</a></i>
       </footer>
       <script>
-          const przyciskOtworz = document.getElementById('otworz-pakowanie');
-          const przyciskZamknij = document.getElementById('zamknij-pakowanie');
-          const modalPakowanie = document.getElementById('pakowanie');
-          // Otwieranie modala
-          przyciskOtworz.addEventListener('click', () => {
-              modalPakowanie.showModal();
+          {
+            const przyciskOtworz = document.getElementById('otworz-pakowanie');
+            const przyciskZamknij = document.getElementById('zamknij-pakowanie');
+            const modalPakowanie = document.getElementById('pakowanie');
+            // Otwieranie modala
+            przyciskOtworz.addEventListener('click', () => {
+                modalPakowanie.showModal();
+            });
+            // Zamykanie modala przyciskiem
+            przyciskZamknij.addEventListener('click', () => {
+                modalPakowanie.close();
           });
-          // Zamykanie modala przyciskiem
-          przyciskZamknij.addEventListener('click', () => {
-              modalPakowanie.close();
-          });
+          }
+          {
+            const canvas = document.getElementById("trasa-canvas");
+            const context = canvas.getContext("2d");
+            if (context) {
+              const stops = [
+                { name: "Sagrada Família", x: 85, y: 105 },
+                { name: "Plaça de Catalunya", x: 300, y: 40 },
+                { name: "La Rambla", x: 515, y: 105 },
+              ];
+              const [start, ...remainingStops] = stops;
+              // Rysowanie linii łączącej przystanki
+              context.strokeStyle = "#145a83";
+              context.lineWidth = 5;
+              context.beginPath();
+              context.moveTo(85, 105);
+              for (const stop of remainingStops) {
+                context.lineTo(stop.x, stop.y);
+              }
+              context.stroke();
+              // Ustawienia tekstu
+              context.font = "17px sans-serif";
+              context.textAlign = "center";
+              // Rysowanie punktów i ich nazw
+              for (const stop of stops) {
+                context.fillStyle = "#145a83";
+                context.beginPath();
+                context.arc(stop.x, stop.y, 9, 0, 2 * Math.PI);
+                context.fill();
+                context.fillStyle = "#222";
+                context.fillText(stop.name, stop.x, stop.y + 30);
+              }
+            }
+          }
       </script>
     </body>
   </html>
