@@ -28,7 +28,7 @@ a {
 }
 
 h1 {
-    font-size: 2.5rem;
+    font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
 }
 
 h2 {
@@ -37,6 +37,26 @@ h2 {
 
 h3 {
     font-size: 1.25rem;
+}
+
+img,
+svg,
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+iframe {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 12 / 7;
+}
+
+input,
+textarea {
+    width: 100%;
+    max-width: 32rem;
 }
 
 article p {
@@ -85,6 +105,15 @@ dialog {
     padding: 1.5rem;
 }
 
+.table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.table-scroll table {
+    min-width: 30rem;
+}
+
 .post-card {
     padding: 1rem;
     background: var(--color-surface);
@@ -130,14 +159,14 @@ dialog {
     object-fit: cover;
 }
 
-@media (max-width: 700px) {
+@media (min-width: 40rem) {
     .galeria {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 420px) {
+@media (min-width: 64rem) {
     .galeria {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
