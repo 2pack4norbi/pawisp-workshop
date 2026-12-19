@@ -105,6 +105,10 @@ dialog {
     padding: 1.5rem;
 }
 
+dialog::backdrop {
+    background: rgb(23 44 55 / 65%);
+}
+
 .table-scroll {
     overflow-x: auto;
     max-width: 100%;
@@ -120,6 +124,20 @@ dialog {
     border: 1px solid var(--color-border);
     border-radius: 0.75rem;
     margin-block: 1rem;
+}
+
+.post-card--featured {
+    border: 2px solid var(--color-accent);
+}
+
+.post-card__badge {
+    display: inline-block;
+    background: var(--color-accent);
+    color: #ffffff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: bold;
 }
 
 .site-nav ul {
@@ -160,8 +178,32 @@ dialog {
 }
 
 @media (min-width: 40rem) {
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--color-bg);
+        padding-block: 0.5rem;
+    }
+
+    section,
+    article {
+        scroll-margin-top: 9rem;
+    }
+    
     .galeria {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .post-card--featured header {
+        position: relative;
+        padding-right: 7rem;
+    }
+
+    .post-card__badge {
+        position: absolute;
+        top: 0;
+        right: 0;
     }
 }
 
