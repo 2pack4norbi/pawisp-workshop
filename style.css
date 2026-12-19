@@ -58,7 +58,7 @@ canvas {
     height: auto;
 }
 
-iframe {
+iframe, object {
     width: 100%;
     max-width: 600px;
     height: auto;
